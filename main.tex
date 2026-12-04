@@ -1,8 +1,43 @@
 \documentclass[11pt, a4paper]{article}
 
+% packages
+
 \usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.3cm, bottom=2.3cm]{geometry}
 
 \usepackage[backend=biber, style=alphabetic, sorting=none]{biblatex}
+
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+\usepackage{hyperref}
+
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+
+% config (Hauptsächlich aus alten Arbeiten/ Übungsaufgaben Template von mir übernommen)
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{satz}[definition]{Satz}
+\newtheorem{lemma}[definition]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{bemerkung}[definition]{Bemerkung}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
 
 \addbibresource{literatur.bib}
 
