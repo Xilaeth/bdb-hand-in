@@ -3,12 +3,12 @@
 % packages
 
 \usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.3cm, bottom=2.3cm]{geometry}
+\usepackage[ngerman]{babel}
 
-\usepackage[backend=biber, style=alphabetic, sorting=none]{biblatex}
+\usepackage[backend=biber, style=authoryear, sorting=none]{biblatex}
 
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{csquotes}
 
 \usepackage{hyperref}
 
@@ -43,10 +43,60 @@
 
 \begin{document}
 
-Hello, world!
+\begin{titlepage}
+
+    \centering
+
+    \vspace*{1.5cm}
+
+    {\large Universität Greifswald\par}
+    \vspace{0.5cm}
+    {\large MSc Biomathematik\par}
+
+    \vspace{2.5cm}
+
+    {\Large Das Buch der Beweise\par}
+    \vspace{0.5cm}
+
+    {\LARGE \bfseries Das Spiegelungsprinzip für Brownsche Bewegungen \par}
+    \vspace{0.5cm}
+
+    {\large Von pfadweisen Eigenschaften zu molekularen Motoren\par}
+    \vspace{2.5cm}
+
+    {\textbf{Felix Krone - 178210 - felix.krone@stud.uni-greifswald.de} \par}
+
+\end{titlepage}
+
+\tableofcontents
 
 \newpage
 
-\printbibliography
+\section{Einleitung}
+
+Die folgende Ausarbeitung beschäftigt sich mit dem Thema des Spiegelungsprinzips aus dem mathematischen Gebiet der stochastischen Prozesse. Neben einer Einführung in die wichtigsten mathematischen Grundlagen, die zur Modellierung des mathematischen Problems notwendig sind, wird ein besonderer Fokus auf die Anwendung des Spiegelungsprinzips in der biophysikalischen Modellierung von molekularen Motoren gelegt.
+
+\rule{0.8\linewidth}{0.2pt}
+
+\vspace{0.2cm}
+
+Die Brownsche Bewegung hat eine lange wissenschaftliche Geschichte, welche mit dem englischen Botaniker Robert Brown im Jahr 1827 begann. Dieser beschrieb in diesem Jahr zuerst die anscheinend ungeordnete Bewegung mikroskopischer Teilchen in einer Flüssigkeit. Ein Jahr später präzisierte er seinen Fund mit der Beobachtung, dass diese Bewegung nicht auf biologische Organismen beschränkt war, sondern auch für nicht-biologische Objekte auftritt \parencite{brown1828}. \newline
+
+80 Jahre später wurden die Beobachtungen von Brown dann von Albert Einsteins durch die Publikation "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen" aufbauend auf seiner Doktorarbeit physikalisch begründet \parencite{einstein1905}. Die Bewegung der mikroskopischen Teilchen wurde durch molekulare Stöße mit der sich ständig bewegenden umgebenden Flüssigkeit erklärt. \newline
+
+Nur ein Jahr später, 1906, kam es durch Marian Smoluchowski ebenfalls zu einer kinetischen Beschreibung des Phänomens \parencite{smoluchowski1906}. Die Formalismen von Einstein und Smoluchowski wurden daraufhin weiter von Jean Perrin experimentell untersucht, welche besonders Vorhersagen validierte \parencite{perrin1910}. \newline
+
+Im Jahr 1923 kam es dann durch den Mathematiker Robert Wiener zu einer mathematisch rigorosen Beschreibung durch die Einführung der mathematischen Brownschen Bewegung, auch bekannt als Wiener Prozess nach Robert Wiener \cite{genthon2020}. Der Formalismus wird bis heute in aktiven Forschungsfeldern wie der Finanzmathematik, der Statistik bis hin zu mathematischer Physik verwendet. 
+
+\rule{0.8\linewidth}{0.2pt}
+
+\vspace{0.2cm}
+
+Im Folgenden wird die Brownsche Bewegung mathematisch als nirgends-differenzierbarer zeitstetiger stochastischer Prozess mit unabhängigen, stationären und normalverteilten Zuwächsen eingeführt. Die Relevanz dieser Eigenschaften wird neben der Relevanz einer Theorie basierend auf Martingalen, Stoppzeiten und quadratischen Variationen durch ihre Einführung klar werden \cite{bremaud2020}. \newline
+Das Ziel wird es sein eine mathematisch rigorose Grundlage aufzubauen, auf deren Basis das elegante Spiegelungsprinzip der Brownschen Bewegung bewiesen werden kann und basierend auf diesem eine biophysikalische Modellierung der Brownschen Bewegung möglich wird.
+
+\newpage
+
+\printbibliography[heading=bibintoc]
 
 \end{document}

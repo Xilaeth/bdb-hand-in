@@ -18,7 +18,13 @@ Dieses Projekt wurde auf einer Ubuntu 26.04.1 LTS Maschine geschrieben und verwe
 - latexmk
 - biber
 
+## Externe Werkzeuge
+
+- Für die Bibliographie wurde [https://zbib.org/](https://zbib.org/) verwendet. 
+
+## Kompilierung
+
 'main.tex' kann wie folgt kompiliert werden:
 
 ```bash
-latexmk -luatex -c main.tex
+latexmk -luatex main.tex
