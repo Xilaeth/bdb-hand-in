@@ -74,7 +74,7 @@
 
 \section{Einleitung}
 
-Die folgende Ausarbeitung beschäftigt sich mit dem Thema des Spiegelungsprinzips aus dem mathematischen Gebiet der stochastischen Prozesse. Neben einer Einführung in die wichtigsten mathematischen Grundlagen, die zur Modellierung des mathematischen Problems notwendig sind, wird ein besonderer Fokus auf die Anwendung des Spiegelungsprinzips in der biophysikalischen Modellierung von molekularen Motoren gelegt.
+In der folgenden Ausarbeitung beschäftigen wir uns mit dem Thema des Spiegelungsprinzips aus dem mathematischen Gebiet der stochastischen Prozesse. Neben einer Einführung in die wichtigsten mathematischen Grundlagen, die zur Modellierung des mathematischen Problems notwendig sind, legen wir einen besonderen Fokus auf die Anwendung des Spiegelungsprinzips in der biophysikalischen Modellierung von molekularen Motoren.
 
 \rule{0.8\linewidth}{0.2pt}
 
@@ -92,8 +92,56 @@ Im Jahr 1923 kam es dann durch den Mathematiker Robert Wiener zu einer mathemati
 
 \vspace{0.2cm}
 
-Im Folgenden wird die Brownsche Bewegung mathematisch als nirgends-differenzierbarer zeitstetiger stochastischer Prozess mit unabhängigen, stationären und normalverteilten Zuwächsen eingeführt. Die Relevanz dieser Eigenschaften wird neben der Relevanz einer Theorie basierend auf Martingalen, Stoppzeiten und quadratischen Variationen durch ihre Einführung klar werden \cite{bremaud2020}. \newline
-Das Ziel wird es sein eine mathematisch rigorose Grundlage aufzubauen, auf deren Basis das elegante Spiegelungsprinzip der Brownschen Bewegung bewiesen werden kann und basierend auf diesem eine biophysikalische Modellierung der Brownschen Bewegung möglich wird.
+Im Folgenden führen wir die Brownsche Bewegung mathematisch als nirgends-differenzierbarer zeitstetiger stochastischer Prozess mit unabhängigen, stationären und normalverteilten Zuwächsen ein. Die Relevanz dieser Eigenschaften wird neben der Relevanz einer Theorie basierend auf Martingalen, Stoppzeiten und quadratischen Variationen durch ihre Einführung klar werden \cite{bremaud2020}. \newline
+Unser Ziel wird es sein eine mathematisch rigorose Grundlage aufzubauen, auf deren Basis wir das elegante Spiegelungsprinzip der Brownschen Bewegung beweisen werden können. Weiter werden wir das Prinzip für die biophysikalische Modellierung der Brownschen Bewegung als Anwendungsbeispiel verwenden.
+
+\section{Mathematische Grundlagen}
+
+\subsection{Wahrscheinlichkeitsräume und filtrierte Prozesse}
+
+Um die Brownsche Bewegung mathematisch zu definieren, benötigen wir als erstes einen Wahrscheinlichkeitsraum. Dieser fungiert als mathematische Hintergrundstrukur um unsichere Aussagen mathematisch zu modellieren: 
+
+\begin{definition}[Wahrscheinlichkeitsraum]
+    Ein Wahrscheinlichkeitsraum ist ein Tripel
+    \begin{equation*}
+        (\Omega, \F, P).
+    \end{equation*}
+    Dabei bezeichnet
+    \begin{itemize}
+        \item $\Omega$ die Menge aller möglichen Ergebnisse eines Zufallsexperiments.
+        \item $\F$ eine $\sigma$-Algebra auf $\Omega$, also eine Sammlung von Ereignissen, die unter Komplementbildung und abzählbaren Vereinigungen abgeschlossen ist.
+        \item $P$ ein Wahrscheinlichkeitsmaß auf $\F$, das jedem Ereignis $A \in \F$ eine Wahrscheinlichkeit $P(A) \in [0, 1]$ zuordnet. 
+    \end{itemize}
+    Besonders gilt:
+    \begin{equation*}
+        P(\Omega) = 1
+    \end{equation*}
+\end{definition}
+
+Eine Zufallsvariable auf einem Wahrscheinlichkeitsraum ist dann eine messbare Abbildung $X$ von $\Omega$ in einen neuen messbaren Raum $E$ der Ereignisse, welcher die abstrakte Struktur der definierenden $\sigma$-Algebra konkretisiert, zum Beispiel könnte $E := \{H, T\}$ für einen Münzwurfexperiment sein. Ein stochastischer Prozess ist eine Familie von solchen Zufallsvariablen $(X_t)_{t \in I}$. Häufig ist die Indexmenge $I$ entweder die Menge der natürlichen Zahlen, für zeitdiskrete Prozesse, oder die Menge der positiven natürlichen Zahlen, für zeitstetige Prozesse. \newline
+
+Bei stochastischen Prozessen ist es wichtig die Information zu einem gewissen Zeitpunkt und der gesammten Information des Systems zu unterscheiden, wir können in einem konsekutiven Münzwurfexperiment nach dem 3. Münzwurf keine eindeutigen Aussagen über den 5. Münzwurf treffen. Diese Differentiation führt zum Konzept der Filtration.
+
+\begin{definition}[Filtration]
+    Eine Filtration auf einem Wahrscheinlichkeitsraum ist eine Familie von $\sigma$-Algebren
+    \begin{equation*}
+        (\F_t)_{t \ge 0}
+    \end{equation*}
+    mit der Eigenschaft
+    \begin{equation*}
+        \F_s \subset \F_t \ \ \ \text{für } 0 \le s \le t
+    \end{equation*}
+\end{definition}
+
+Die $\sigma$-Algebra $\F_t$ beschreibt die Information, die bis zum Zeitpunkt $t$ im modellierten System zur Verfügung steht. Die Eigenschaft, dass $\F_s \subset \F_t$, kann so interpretiert werden, dass Informationen im Laufe der Zeit nicht verloren gehen können. 
+
+\begin{definition}[Adaptierter Prozess]
+    Ein stochastischer Prozess $(X_t)_{t \ge 0}$ heißt adaptiert bezüglich der Filtration $(\F)_t$, wenn für jeden Zeitpunkt $t \ge 0$ die Zufallsvariable $X_t$ $\F_t$-messbar ist.
+\end{definition}
+
+Adaptiertheißt kann deswegen so verstanden werden, dass der Prozess $X_t$ zum Zeitpunkt $t$ nur von Informationen die in unserem System bis zum Zeitpunkt $t$ vorhanden sind abhängt. Ein stochastischer Prozess dessen Wert von einem zukünftigen Ereignis abhängt wäre in diesem Fall nicht adaptiert. \newline
+
+Ein Wahrscheinlichkeitsraum zusammen mit einer Filtration wird dann als filtrierter Wahrscheinlichkeitsraum bezeichnet. Wir betrachten im Folgenden stochastische Prozesse immer auf einem solchen Raum.
 
 \newpage
 
