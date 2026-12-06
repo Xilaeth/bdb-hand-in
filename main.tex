@@ -143,6 +143,139 @@ Adaptiertheißt kann deswegen so verstanden werden, dass der Prozess $X_t$ zum Z
 
 Ein Wahrscheinlichkeitsraum zusammen mit einer Filtration wird dann als filtrierter Wahrscheinlichkeitsraum bezeichnet. Wir betrachten im Folgenden stochastische Prozesse immer auf einem solchen Raum.
 
+\subsection{Definition und grundlegende Eigenschaften der Brownschen Bewegung}
+
+\begin{definition}[Standard-Brownsche Bewegung]
+    Ein reellwertiger stochastischer Prozess $(W_t)_{t \ge 0}$ auf einem filtrierten Wahrscheinlichkeitsraum heißt Standard-Brownsche Bewegung, wenn die folgende Eigenschaften erfüllt sind:
+    \begin{enumerate}
+        \item Es gilt $W_0$ = 0 fast sicher.
+        \item Die Pfade $t \mapsto W_t(\omega)$ sind fast sicher stetig.
+        \item Für $0 \le s < t$ ist der Zuwachs $W_t - W_s$ unabhängig von $\F_s$.
+        \item Für $0 \le s < t$ gilt $W_t - W_s \sim \mathcal{N}(0, t-s)$.
+    \end{enumerate}
+\end{definition}
+
+Diese Eigenschaften bestimmen die Verteilungen der Prozesse. Insbesondere gilt für $0 \le s < t$:
+
+\begin{equation*}
+    \E(W_t - W_s) = 0, \ \ \ \ \ \text{Var}(W_t - W_s) = t - s 
+\end{equation*}
+
+Daraus folgen direkt:
+
+\begin{equation*}
+    \E(W_t) = 0, \ \ \ \ \ \text{Var}(W_t) = t
+\end{equation*}
+
+Eine weitere charaktierisierende analytische Eigenschaft der Brownschen Bewegung ist der Fakt, dass sie fast sicher an keiner Stelle eine gewöhnliche Ableitung besitzt. Dies kann anschaulich an der analytischen Definition der Ableitung und der Größenordnung der Zuwächse einer Brownschen Bewegung erklärt werden:
+
+\begin{equation*}
+    \frac{W_{t + h} - W_{t}}{h} \sim \frac{1}{h} \mathcal{N}(0, t + h - t) \sim \frac{\sqrt{h}}{h} \mathcal{N}(0, 1)
+\end{equation*}
+
+Der Differenzenquotient wird daher nicht durch eine stabile, endliche Steigung beschrieben und kann somit für die Brownsche Bewegung nicht definiert werden. Die Pfade sind also stetig, weisen jedoch auf beliebig kleinen Zeitskalen starke Schwankungen auf. \newline
+
+Eine weitere grundlegende Eigenschaft der Brownschen Bewegung, die starke Markoveigenschaft, wird im kommenden Unterkapitel mithilfe der Idee der Stopzeiten eingeführt. 
+
+\subsection{Stoppzeiten und die starke Markoveigenschaft}
+
+Eine Stoppzeit beschreibt einen zufälligen Zeitpunkt, dessen Eintreten anhand der bis dahin verfügbaren Information festgestellt werden kann. 
+
+\begin{definition}[Stoppzeit]
+    Eine Zufallsvariable
+    \begin{equation*}
+        \tau: \Omega \rightarrow [0, \infty]
+    \end{equation*}
+    heißt Stoppzeit bezüglich der Filtration $(\F_t)$, wenn für jedes $t \ge 0$
+    \begin{equation*}
+        \{\tau \le t\} \in \F_t
+    \end{equation*}
+    gilt.
+\end{definition}
+
+Eines der wichtigsten Beispiele ist die Ersteintrittszeit, also die Zeit an der ein Prozess das erste mal einen gewissen Wert $a \in \mathbb{R}$ überschreitet. Wir definieren diese für Brownsche Bewegungen wie folgt:
+
+\begin{equation*}
+    \tau_a := \inf\{t \ge 0 \ | \ W_t = a\}
+\end{equation*}
+
+Aufgrund der Pfadstetigkeit gilt dann:
+
+\begin{equation*}
+    \{\tau_a \le t\} = \{ \sup_{0 \le s \le t} W_s \ge a\}
+\end{equation*}
+
+Da die rechte Seite hierbei nur von Pfaden zum Zeitpunkt $t$ abhängt und somit $\F_t$-messbar ist, ist $\tau_a$ im Fall der Brownschen Bewegung eine Stoppzeit. \newline
+
+Mithilfe der Stopzeit können wir nun die starke Markoveigenschaft definieren, welche eine wichtige Eigenschaft der Brownschen Bewegung ist:
+
+\begin{definition}[Starke Markoveigenschaft]
+    Sei $\tau$ eine fast sicher endliche Stoppzeit. Dann ist jeder stochastische Prozess:
+    \begin{equation*}
+        \tilde{W}_t = W_{\tau + t} - W_{\tau}, \ \ t \ge 0
+    \end{equation*}
+    eine Standard-Brownsche Bewegung, die unabhängig von $\F_t$ ist.
+\end{definition}
+
+Diese Aussage bildet die Grundlage des Spiegelungsprinzips. Sobald ein Pfad eine Schwelle erreicht hat, kann der weitere Verlauf relativ zu diesem Zeitpunkt als neue Brownsche Bewegung betrachtet werden. 
+
+\subsection{Martingale der Brownschen Bewegung}
+
+Als letzte mathematische Grundlage führen wir die Martingale, manchmal auch als ''faire'' Prozesse bezeichnet, ein. Die Martingaleigenschaft ist eine weitere wichtige Eigenschaft der Brownschen Bewegungen. Außerdem ist es die wichtigste Eigenschaft bei dem tatsächlichen Rechnen mit Brownschen Bewegungen.
+
+\begin{definition}[Martingal]
+    Ein adaptierter Prozess $(M_t)_{t \ge 0}$ heißt Martingal bezüglich der Filtration $(\F_t)$, wenn $\E(|M_t|) < \infty$ für alle $t \ge 0$ gilt und für $0 \le s \le t$:
+    \begin{equation*}
+        \E(M_t \ | \ \F_s) = M_s
+    \end{equation*}
+    erfüllt ist. 
+\end{definition}
+
+Die Bezeichnung als ''fair'' wird aus der definierenden Eigenschaft klar, da sie im Mittel nicht an Wert gewinnen. \newline
+
+Als Rechenübung mit Brownschen Bewegungen betrachten wir nun drei Prozesse und zeigen, dass diese Martingale sind:
+
+\begin{align*}
+    M_t^{(1)} &= W_t \\
+    M_t^{(2)} &= W_t^2 - t \\
+    M_t^{(3)} &= \exp \left( \lambda W_t - \frac{\lambda^2 t}{2} \right), \ \ \lambda \in \mathbb{R}
+\end{align*}
+
+Die Martingaleigenschaft von $M_t^{(1)}$, also einer Brownschen Bewegung, folgt sofort aus der Unabhängigkeit des Erwartungswert der Zuwächse:
+
+\begin{align*}
+    \E(W_t \ | \ \F_s) &= E(W_s + (W_t - W_s) \ | \ \F_s) \\
+    &= W_s + \E(W_t - W_s \ | \ \F_s) \\
+    &= W_s
+\end{align*}
+
+Für den zweiten Prozess $M_t^{(2)} = W_t^2 - t$ verwenden wir, dass $\E((W_t - W_s)^2) = t - s$:
+
+\begin{align*}
+    \E(W_t^2 \ | \ \F_s) &= W_s^2 + 2 W_s \E(W_t - W_s \ | \ \F_s) + \E((W_t - W_s)^2 \ | \ \F_s) \\
+    &= W_s^2 + (t - s)
+\end{align*}
+
+Und somit gilt direkt:
+
+\begin{equation*}
+    \E(W_t^2 - t \ | \ \F_s) = W_s^2 - s
+\end{equation*}
+
+Für den letzten Prozess $M_t^{(3)} = \exp(\lambda W_t - \frac{\lambda^2 t}{2})$ verwenden wir die momentenerzeugende Funktion der Normalverteilung. Für eine normalverteilte Zufallsvariable $Z \sim \mathcal{N}(0, \sigma^2)$ gilt:
+
+\begin{equation*}
+    \E(e^{\lambda Z}) = \exp(\frac{\lambda^2 \sigma^2}{2})
+\end{equation*}
+
+Damit können wir nun folgende Rechnung betrachten:
+
+\begin{align*}
+    \E(\exp(\lambda W_t) \exp(- \frac{\lambda^2 t}{2}) \ | \ \F_s) &= \exp(\lambda W_s - \frac{\lambda^2 t}{2}) \E( \exp(\lambda(W_t - W_s)) \ | \ \F_s) \\
+    &= \exp(\lambda W_s - \frac{\lambda^2 t}{2}) \exp(\frac{\lambda^2 (t - s)}{2}) \\
+    &= M_s^{(3)}
+\end{align*}
+
 \newpage
 
 \printbibliography[heading=bibintoc]
