@@ -276,6 +276,125 @@ Damit können wir nun folgende Rechnung betrachten:
     &= M_s^{(3)}
 \end{align*}
 
+\section{Das Spiegelungsprinzip}
+
+Mit dem Spiegelungsprinzip wird die folgende Aussage bezeichnet:
+
+\begin{satz}
+    Sei $W_t$ eine Standard-Brownsche Bewegung und $M_t := \max_{0 \le s \le t} W_s$. Dann gilt: 
+    \begin{equation*}
+        P(M_T \ge m) = 2 P(W_T \ge m)
+    \end{equation*}
+\end{satz}
+
+Das Spiegelungsprinzip kann auf mehrere Wege bewiesen werden. Der einfachste Beweis verwendet die starke Markoveigenschaft der Standard-Brownschen Bewegung. Wir werden im Folgenden diese Beweisidee verfolgen und daraufhin einige Anwendungen des Spiegelungsprinzips betrachten.
+
+\subsection{Beweis durch starker Markoveigenschaft}
+
+Dieser Beweis des Spiegelungsprinzips beruht grundlegend auf einer pfadweisen Transformation und der starken Markoveigenschaft, er ist ebenfalls Namensgeber des Spiegelungsprinzips. Ein Pfad wird ab dem Zeitpunkt seines ersten Erreichens einer positiven Schwelle an dieser Schwelle gespiegelt. Wir betrachten hierzu die Ersteintrittszeit:
+
+\begin{equation*}
+    \tau_a = \inf \{ t \ge 0 \ | \ W_t = a \}
+\end{equation*}
+
+Für einen Zeitpunkt $T > 0$ definieren wir dann den gespiegelten Prozess:
+
+\begin{equation*}
+    \tilde{W}_t := \begin{cases}
+                        W_t, \ t \le \tau_a \\
+                        2a - W_t, \ t > \tau_a
+                   \end{cases}
+\end{equation*}
+
+Dieser Prozess ist offensichtlich weiterhin stetig und ist nach der starken Markoveigenschaft weiterhin für alle zeiten eine Standard-Brownsche Bewegung. \newline
+
+\begin{proof}
+    Betrachte alle Pfade, die bis zum Zeitpunkt $T$ die Schwelle $a$ erreichen und anschließend unterhalb von a enden. Die Spiegelung des Pfades nach dem Zeitpunkt $\tau_a$ bildet diese Pfade auf diejenigen Pfade ab, die zum Zeitpunkt $T$ oberhalb von $a$ enden. \newline
+
+    Da die Brownsche Bewegung nach $\tau_a$ gemäß der starken Markoveigenschaft wieder eine unabhängige Brownsche Bewegung ist und ihre Zuwächse symmetrisch verteilt sind, ändert die Spiegelung die Wahrscheinlichkeit nicht. Es gilt also:
+    
+    \begin{equation*}
+        P(\tau_a \le T, W_T < a) = P(W_T > a)
+    \end{equation*}
+
+    Da $W_T > a$ wegen der Pfadstetigkeit impliziert, dass die Schwelle von $a$ zuvor erreicht wurde, können wir das Ereignis in die beiden folgenden Ereignisse zerlegen:
+
+    \begin{equation*}
+        \{\tau_a \le T, W_T < a\} \ \ \text{und} \ \ \{W_T > a\}
+    \end{equation*}
+
+    Somit ist $W_T = a$ bis auf Ereignisse mit Wahrscheinlichkeit $0$ das Ereignis $\{\tau_a \le T\}$. Es folgt somit direkt:
+
+    \begin{equation*}
+        P(\tau_a \le T) = 2 P(W_T > a)
+    \end{equation*}
+\end{proof}
+
+Die wichtige Aussage des Spiegelungsprinzips ist, dass mithilfe des Endwertes eines Prozesses eine Aussage über das Maximum eines gesamten Pfades getroffen werden kann. Dies macht das Resultat für die Untersuchung von Erstpassagenzeiten, z.B. in der Auswertung von physikalischen oder biologischen Experimenten, unglaublich nützlich.
+
+\subsection{Maximum und Erstpassagezeit}
+
+Sei im Folgenden:
+
+\begin{equation*}
+    M_T := \sup_{0 \le s \le T} W_s
+\end{equation*}
+
+Wir wissen nun aus dem Spiegelungsprinzip, dass:
+
+\begin{equation*}
+    P(M_T \ge a) = 2 P(W_T \ge a), \ a > 0
+\end{equation*}
+
+Da $W_T ~ \mathcal{N}(0, T)$, können wir die rechte Seite dieser Gleichung mithilfe der Verteilungsfunktion $\Phi$ der Standardnormalverteilung ausdrücken:
+
+\begin{equation*}
+    P(M_T \ge a) = 2 \left( 1 - \Phi \left( \frac{a}{\sqrt{T}} \right) \right)
+\end{equation*}
+
+Es folgt somit ebenfalls direkt:
+
+\begin{equation*}
+    P(M_T \le a) = 2 \Phi \left( \frac{a}{\sqrt{T}} \right) - 1
+\end{equation*}
+
+Mathematisch ist dies äquivalent dazu, dass $M_T$ verteilt ist, wie der Betrag der Brownschen Bewegung:
+
+\begin{equation*}
+    M_T \overset{d}{=} |W_T|
+\end{equation*}
+
+Diese Form macht die Stärke des Spiegelungsprinzips serh klar: der Prozess $M_T$, welcher von gesammten Pfad der Brownschen Bewegung abhängt, wird durch die Punktverteilung der Brownschen Bewegung zum Ende des Zeithorizont vollständig charakterisiert! \newline
+
+Wir können nun ebenfalls eine Aussage über die Wahrscheinlichkeitsdichte der Erstpassagezeit $\tau_a := \inf\{t \ge 0 \ | \ W_t = a\}$ machen. Diese kann durch Ableitung der Verteilungsfunktion nach $t$ berechnet werden:
+
+\begin{align*}
+    P(\tau_a \le t) &= P(M_t \ge a)
+    &= 2 P(W_t \ge a) \\
+    &= 2 \left( 1 - \Phi \left( \frac{a}{\sqrt{T}} \right) \right) \\
+    \\
+    f_{\tau_a}(t) = \partial_t P(\tau_a \le t) = \frac{a}{\sqrt{2 \pi t^3}} \exp \left( - \frac{a^2}{2t} \right), \ t > 0
+\end{align*}
+
+Diese Verteilung entspricht der bekannten Lévy-Verteilung. \newline
+
+Obwohl $\tau_a$ fast sicher endlich ist, besitzt sie keinen endlichen Erwartungswert:
+
+\begin{align*}
+    \E(\tau_a) &= \int_0^{\infty} t \cdot f_{\tau_a}(t) dt \\
+    &= \infty
+\end{align*}
+
+Dies ist der Fall, da die Dichte für große $t$ sehr langsam abfällt:
+
+\begin{equation*}
+    f_{\tau_a} \overset{t \rightarrow \infty}{\sim} \frac{a}{\sqrt{2 \pi}} t^{-\frac{3}{2}}
+\end{equation*}
+
+Das Integral enthält also asymptotisch einen Term der sich wie $\frac{1}{\sqrt{t}}$ verhält. Dieses Integral divergiert bekannterweise. \newline
+
+Diese Aussage hat wichtige Implikationen für die Biologie: ein biologisches System kann sich nicht auf pur stochastisches Verhalten verlassen, da dies asymptotisch zu einem Stillstand führen würde!
+
 \newpage
 
 \printbibliography[heading=bibintoc]
