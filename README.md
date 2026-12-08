@@ -1,7 +1,9 @@
 # Seminararbeit - Das Spiegelungsprinzip für Brownsche Bewegungen
 
 **Seminar**: Das Buch der Beweise
+
 **Semester**: Wintersemester 2026/27
+
 **Autor**: Felix Krone
 
 ---

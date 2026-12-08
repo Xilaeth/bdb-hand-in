@@ -395,6 +395,62 @@ Das Integral enthält also asymptotisch einen Term der sich wie $\frac{1}{\sqrt{
 
 Diese Aussage hat wichtige Implikationen für die Biologie: ein biologisches System kann sich nicht auf pur stochastisches Verhalten verlassen, da dies asymptotisch zu einem Stillstand führen würde!
 
+\subsection{Verallgemeinerungen des Spiegelungsprinzips}
+
+Es lassen sich nun sehr einfach einige Verallgemeinerungen des Spiegelungsprinzips herleiten. Wir betrachten im Folgenden drei solche Verallgemeinerungen:
+
+\begin{enumerate}
+    \item[(i)] Das Überschreiten von $N$ konsekutiven Schranken
+    \item[(ii)] Das Verhalten bei zwei simultan vorhandenen Schranken
+\end{enumerate}
+
+\subsubsection{N Konsekutive Schranken}
+
+Im Fall von $N$ konsekutiven Schranken lässt sich das Spiegelungsprinzip durch den Fakt, dass $2a - W_{t}$ ebenfalls eine Standard-Brownsche Bewegung ist sehr einfach erweitern. Die Wahrscheinlichkeit zuerst die Schranke $a$ und dann die Schranke $b$ zu überschreiten ist äquivalent dazu eine Schranke von $a + |b - a|$ zu überschreiten. Es folgt somit durch das selbe Argument direkt das Spiegelungsprinzip für $N$ konsekutive Schranken.
+
+\begin{satz}[Das Spiegelungsprinzip für $N$ konsekutive Schranken]
+    Für $N$ konsekutive Schranken $(a_1, a_2, ..., a_N) \in \mathbb{R}$ und eine Standard-Brownsche Bewegung $W_t$ gilt:
+    \begin{equation*}
+        P("W_t \text{ passiert die Schranken konsekutiv bis } t = T") = 2 P(W_T \ge a_1 + \sum_{i = 1}^(N-1) |a_{i+1} - a_i|)
+    \end{equation*}
+\end{satz}
+
+\subsubsection{Zwei simultane Schranken}
+
+Wir betrachten nun das Verhalten einer Brownschen-Bewegung im Fall, dass wir uns für die Schranken $a, b > 0$ und das Stoppverhalten:
+
+\begin{equation*}
+    \tau := \inf \{t \ge 0 \ | \ W_t \notin (-b, a) \}
+\end{equation*}
+
+Wir interessieren uns dann für die Wahrscheinlichkeit, dass die obere Schranke $a$ vor der unteren Schranke $-b$ passiert wird. \newline
+
+Durch die Stetigkeit der Brownschen-Bewegung wissen wir, dass $W_{\tau} \in \{-b, a\}$. Weiter setzen wir $p := P(W_\tau = a)$. Der Stoppsatz über Martingale besagt nun, dass
+
+\begin{satz}
+    Sei $\tau$ eine Stoppzeit und $W_t$ ein Martingal, so ist auch $W_\tau$ ein Martingal.
+\end{satz}
+
+Besonders folgt somit: 
+
+\begin{equation*}
+    \E(W_\tau) = \E(W_0) = 0
+\end{equation*}
+
+Wir können diese Aussage nun verwenden um $p$ zu bestimmen indem wir $\E(W_\tau)$ durch $p$, $a$ und $b$ ausdrücken:
+
+\begin{align*}
+    \E(W_\tau) &= p \cdot a - (1 - p) \cdot b \overset{!}{=} 0
+\end{align*}
+
+Es folgt durch umstellen somit direkt: 
+
+\begin{equation*}
+    P(\tau_a < \tau_{-b}) = \frac{b}{a + b}
+\end{equation*}
+
+\section{Barriereüberschreitung durch Brownsche-Bewegung}
+ 
 \newpage
 
 \printbibliography[heading=bibintoc]
