@@ -8,7 +8,7 @@
 
 ---
 
-Dieses Repository dokumentiert den Schreibprozess meiner Seminararbeit im Rahmen des Seminars **Das Buch der Beweise**.
+Dieses Repository dokumentiert den Schreibprozess meiner Seminararbeit im Rahmen des Seminars **Das Buch der Beweise**. Es basiert auf meinem Vortrag zum Thema "Das Spiegelungsprinzip für Brownsche Bewegungen" und erweitert dieses. 
 
 ## Anforderungen
 
@@ -30,3 +30,4 @@ Dieses Projekt wurde auf einer Ubuntu 26.04.1 LTS Maschine geschrieben und verwe
 
 ```bash
 latexmk -luatex main.tex
+latexmk -luatex slides.tex

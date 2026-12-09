@@ -450,6 +450,48 @@ Es folgt durch umstellen somit direkt:
 \end{equation*}
 
 \section{Barriereüberschreitung durch Brownsche-Bewegung}
+
+\subsection{Ein einfaches Modell der Diffusion}
+
+Mithilfe der im vorherigen Kapitel eingeführten Erstpassagezeit und einer ersten Analyse ihrer Eigenschaften mit dem Spiegelungsprinzip wollen wir nun eine einfache physikalische Fragestellung betrachten. Wie wahrscheinlich ist es, dass ein Teilchen durch thermische Fluktuationen eine bestimmte Barriere überwindet? \newline
+
+Wir betrachten zunächst ein Teilchen, das sich frei in einer Dimension bewegt. Wir können die position durch eine verschobene Brownsche-Bewegung beschreiben:
+
+\begin{equation*}
+    X_t = x_0 + \sqrt{2 D} W_t
+\end{equation*}
+
+Hierbei ist $x_0$ die Anfangsposition, $W_t$ eine Standard-Brownsche Bewegung und $D > 0$ der Diffusionskoeffizient. \newline
+
+Der Diffusionskoeffizient bestimmt, wie stark sich ein Teilchen räumlich im Laufe der Zeit ausbreitet. Ihre Verbindung als Teil der kinetischen Formulierung diffundierender Teilchen, wie hier, und der makroskopischen Beschreibung der Thermodynamik wurde 1905 von Einstein durch die bekannte Einstein-Beziehung beschrieben:
+
+\begin{equation*}
+    D = \mu k_B T
+\end{equation*}
+
+Hierbei ist $\mu$ die Mobilität des Teilchens, eine teilchenspezifische Eigenschaft, $k_B$ die Boltzmann-Konstante und $T$ die Temperatur. \newline
+
+Aufgrund der Eigenschaften der Brownschen-Bewegung erkennen wir sofort:
+
+\begin{align*}
+    \E(X_t) &= x_0 \\
+    \text{Var}(X_t) = 2 D t
+\end{align*}
+
+Die charakteristische räumliche Dynamik des Teilchens wächst also mit der quadratwurzel der Zeit. 
+
+\subsection{Überschreiten einer einzelnen Barriere}
+
+Die Lösung unserer vorherigen Fragestellung ''Wie wahrscheinlich ist es, dass ein Teilchen durch thermische Fluktuationen eine bestimmte Barriere überwindet?'' lässt sich mithilfe der mathematischen Formulation nun sehr Einfach mit dem Spiegelungsprinzip beantworten. Für eine Barriere am Punkt $a$ gilt:
+
+\begin{align*}
+    P(\tau_a \le T) &= 2 P(X_T \ge a) \\
+    &= 2 \left( 1 - \Phi\left( \frac{a}{\sqrt{2DT}} \right) \right)
+\end{align*}
+
+In Verbindung mit der Einstein-Beziehung liefert dies eine Gleichung in Abhängigkeit von messbaren makroskopischen Größen und ist somit für experimentelle Zwecke sehr relevant.
+
+\section{Das Flashing-Ratchet-Modell}
  
 \newpage
 
