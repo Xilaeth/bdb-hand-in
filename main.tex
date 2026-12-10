@@ -492,7 +492,43 @@ Die Lösung unserer vorherigen Fragestellung ''Wie wahrscheinlich ist es, dass e
 In Verbindung mit der Einstein-Beziehung liefert dies eine Gleichung in Abhängigkeit von messbaren makroskopischen Größen und ist somit für experimentelle Zwecke sehr relevant.
 
 \section{Das Flashing-Ratchet-Modell}
- 
+
+\subsection{Grundidee des Modells}
+
+Molekulare Motoren sind biologische Systeme, meist Proteinkomplexe, die chemische Energie in mechanische Bewegung umwandeln. Beispiele hierfür sind Kinesin und Dynein, welche zum Beispiel für den Transport von Stoffen innerhalb der Zelle über Mikrotubuli verantwortlich sind. \newline
+
+Auf molekularer Ebene sind thermische Fluktuationen von besonderer Relevanz, da die molekularen Motoren meist so leicht sind, dass die Zitterbewegung von Molekülen eine ausschlaggebende Rolle spielt. Molekulare Motoren bewegen sich deshalb nicht auf deterministischen Bahnen, sondern sind ständig durch zufällige Störungen aus der Umgebung beinflusst. Die Brownsche-Bewegung ist daher auch in diesem Fall ein sehr guter mathematischer Ausgangspunkt für vereinfachte Modelle molekularer Transportprozesse durch molekulare Motoren. \newline
+
+Wie wir bereits gesehen haben bewegt sich die Brownsche-Bewegung jedoch nicht gerichtet und ist um ihren Startpunkt symmetrisch. Um die notwendige gerichtete Bewegung für molekulare Transportprozesse zu ermöglichen muss diese Symmetrie also durch das biologische System gebrochen werden. \newline
+Eine Möglichkeit bietet das Flashing-Ratchet-Modell. Es beschreibt ein Teilchen, das sich einem räumlich asymmetrischen Potential bewegt, welches ebenfalls zeitlich periodisch ein- und ausgeschaltet wird. 
+
+\subsection{Das asymmetrische Potential}
+
+Wir betrachten im folgenden ein eindimensionales, periodisches Potential $V(x)$ mit der Periode $L > 0$. Das bedeutet mathematisch:
+
+\begin{equation*}
+    V(x + L) = V(x), \ \forall x \in \mathbb{R}
+\end{equation*}
+
+Weiter muss das Potential räumlich asymmetrisch sein, ein Beispiel hierfür ist ein abgeändertes das Sägezahnpotential:
+
+\begin{equation*}
+    V(x) = \begin{cases}
+                1 - \frac{4}{3L} x, \ x \in [0, \frac{3}{4}] \\
+                \frac{4}{L} x - 3, \ x \in (\frac{3}{4}, L]
+           \end{cases}
+\end{equation*}
+
+Hierbei verläuft der fallende Teil des Potentials weniger steil, als der ansteigende Teil. Hierdurch unterscheiden sich die räumlichen Abstände zwischen einem Potentialminimum und den benachbarten Potentialmaxima. Hierbei entspricht ein Potentialminimum einer energetisch bevorzugten Position des Teilchens. Physikalisch wird dies durch Kräfte modelliert, welche das Teilchen das Potential hinunterdrücken:
+
+\begin{equation*}
+    F(x) = - \frac{d}{dx} V(x)
+\end{equation*}
+
+Aufgrund der Asymmetrie des Potentials sind die Kräfte auf den beiden Seiten eines Minimums unterschiedlich verteilt. Dies ist eine wichtige Voraussetzung für den gerichteten Transport.
+
+\subsection{ON- und OFF-Phasen}
+
 \newpage
 
 \printbibliography[heading=bibintoc]
