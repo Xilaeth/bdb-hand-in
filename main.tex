@@ -529,6 +529,74 @@ Aufgrund der Asymmetrie des Potentials sind die Kräfte auf den beiden Seiten ei
 
 \subsection{ON- und OFF-Phasen}
 
+Das zentrale Merkmal des Flashing-Ratchet-Modells ist die zeitliche Veränderung des Potentials. Das Modell wird in zwei Phasen unterteilt:
+
+\textbf{ON-Phase} \newline
+
+Das asymmetrische Potential ist eingeschaltet. Das Teilchen erfährt also eine Kraft in Richtung eines der lokalen Minimums. Ist diese ON-Phase lang genug, ist zu erwarten, dass sich das Teilchen nach der ON-Phase in der Nähe einer der Minima aufhalten wird. \newline
+
+\textbf{OFF-Phase} \newline
+
+Das Potential wird ausgeschaltet. Das Teilchen wird nun also nur durch die thermischen Fluktuationen beinflusst und bewegt. Seine Bewegung ist in diesem Fall wie folgt:
+
+\begin{equation*}
+    X_t = x_0 + \sqrt{2D} W_t
+\end{equation*}
+
+Während dieser Phase ist besonders relevant, dass das Teilchen eine beinachbarter Potentialbarriere einfacher überschreiten kann. Durch die Asymmetrie des Potentials ist somit, bei passender Länge der OFF-Phase, die Wahrscheinlichkeit auf der ''langen Zacke'' des Potentials zu landen und in der nächsten ON-Phase in das nächste Minimum in positiver Richtung forciert zu werden vergleichweise hoch.
+
+\subsection{Wie entsteht die gerichtete Bewegung?}
+
+Um die gerichtete Bewegung etwas quantitativer zu begründen betrachten wir nun ein Teilchen, das sich zu Beginn einer OFF-Phase in dem Minimum bei $x = m_0$ befindet. Die nächsten Potentialmaxima liegen dann bei:
+
+\begin{equation*}
+    a_{-} < m_0 < a_{+}, \ m_0, a_{-}, a_{+} \in \mathbb{R}
+\end{equation*}
+
+Im Fall des Beispielpotentials von zuvor wären $m_0 = \frac{3L}{4}$, $a_{-} = 0$ und $a_{+} = L$. \newline
+
+Während der OFF-Phase bewegt sich das Teilchen nun frei diffusiv. Wie bezeichnen im Folgenden die Dauer der OFF-Phase mit $\Delta$. Die Position des Teilchens nach der OFF-Phase ist dann:
+
+\begin{equation*}
+    X_{\Delta} = m_0 + \sqrt{2D} W_{\Delta}
+\end{equation*}
+
+Nach der OFF-Phase wird das Potential dann eingeschaltet und das Teilchen wird in das nächste lokale Minimum gedrückt. Wir betrachten hier nur den Fall $V'(x) >> \sqrt{2D}$, so dass das Einfangen des Teilchens mit extremst hoher Wahrscheinlichkeit gegeben ist. Eine genauere Betrachtung im Fall von $V'(x) \approx \sqrt{2D}$ ist mithilfe von anderen Methoden der stochastischen Analysis, z.B. dem Satz von Girsanov-Meyer, ebenfalls möglich, geht hier jedoch zu weit. \newline
+
+Unter dieser Annahme lässt sich nun relativ einfach die Wahrscheinlichkeit der möglichen Positionen des Teilchens zum Ende der ON-Phase, hier Zeit $T$, beschreiben:
+
+\begin{equation*}
+    P(X_T = m_n) = P(X_T \ge nL) - P(X_T \ge (n+1)L), \ \forall n \in \mathbb{Z}
+\end{equation*}
+
+Mithilfe des Spiegelungsprinzips können wir diese Wahrscheinlichkeit nun direkt ausschreiben:
+
+\begin{equation*}
+    P(X_T = m_n) = \Phi(\frac{(n+1)L - m_0}{\sqrt{2D \Delta}} - \Phi(\frac{nL - m_0}{\sqrt{2D \Delta}}
+\end{equation*}
+
+Es kann also explizit die mittlere Distanz eines ON-OFF-Zyklus berechnet werden:
+
+\begin{align*}
+    \E(X_T - x_0) &= \left(\sum_{n \in \mathbb{Z}} P(X_T = m_n) \cdot m_n \right) - x_0\\
+\end{align*}
+
+Um eine Idee der Anwendung dieses Resultats zu bekommen betrachten wir nun die Durchschnittliche Geschwindigkeit eines Kinesin-1 Proteins, welche einen bekannten Wert von c.a. $v \approx 800 \ \frac{\text{nm}}{\text{s}}$ beträgt. Diese Bewegen sich auf sogenannten Mikrotubuli und Transportieren Zellbestandteile und Vesikel in der Zelle. Sie haben eine bekannte Schrittgröße von c.a. $L \approx 8 \ \text{nm}$, eine ungefähre Diffusionskonstante von $1.4 \ \frac{\mu\text{m}^2}{\text{s}}$ und eine Gesammtdauer von $T = \frac{L}{v} \approx 10 \ \text{ms}$ und eine OFF-Phasendauer von c.a. $\Delta \approx 6 \ \text{ms}$. Mit diesen Parametern erhalten wir eine Geschwindigkeitsapproximation von:
+
+\begin{equation*}
+    \hat{v} = \frac{\E(X_T - x_0)}{T} = 200 \ \frac{\text{nm}}{\text{s}}
+\end{equation*}
+
+Dieser Wert weicht klar vom Literaturwert von $v \approx 800 \ \frac{\text{nm}}{\text{s}}$ ab, jedoch liegt er für das stark vereinfachte Modell bereits in der richtigen Größenordnung. Außerdem ist er positiv, was eine klare gerichtete Bewegung darstellt.
+
+\subsection{Einordnung und Grenzen}
+
+
+
+\section{Fazit und Ausblick}
+
+
+
 \newpage
 
 \printbibliography[heading=bibintoc]
