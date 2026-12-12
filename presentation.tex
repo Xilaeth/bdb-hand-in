@@ -1,0 +1,681 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Boadilla}
+\usecolortheme{default}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{mathtools}
+
+\setbeamersize{
+  text margin left=1cm,
+  text margin right=1cm
+}
+
+\definecolor{Accent}{RGB}{8, 89, 35}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{title}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Accent}
+\setbeamercolor{block title}{bg=Accent!12,fg=Accent}
+\setbeamercolor{block body}{bg=Accent!4,fg=black}
+
+\setbeamercolor{headline}{fg=Accent,bg=white}
+\setbeamercolor{footline}{fg=white,bg=Accent}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{headline}{
+  \leavevmode
+  \begin{beamercolorbox}[
+    wd=\paperwidth,
+    ht=2.8ex,
+    dp=1.2ex,
+    leftskip=1cm,
+    rightskip=1cm
+  ]{headline}
+    \insertshortinstitute
+    \hfill
+    \insertsectionhead
+    \hspace{1em}
+    \insertshorttitle
+  \end{beamercolorbox}
+  {\color{Accent}\hrule height 0.5pt}
+}
+
+\setbeamertemplate{footline}{
+  {\color{Accent}\hrule height 0.5pt}
+  \leavevmode
+  \begin{beamercolorbox}[
+    wd=\paperwidth,
+    ht=2.8ex,
+    dp=1.2ex,
+    leftskip=1cm,
+    rightskip=1cm
+  ]{footline}
+    \insertshortauthor
+    \hfill
+    \insertsectionhead
+    \hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}
+}
+
+\newcommand{\listspace}{\setlength{\itemsep}{0.55em}}
+
+\setbeamertemplate{section in toc}{
+  \leavevmode
+  \leftskip=1em
+  \llap{\inserttocsectionnumber.\hspace{0.7em}}
+  \inserttocsection\par
+  \vspace{0.65em}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title[Das Spiegelungsprinzip]{Das Spiegelungsprinzip für Brownsche Bewegungen}
+\subtitle{Von molekularen Motoren zu exotischen Finanzderivaten}
+\author[Felix Krone]{Felix Krone}
+\institute[Universität Greifswald]{Institut für Mathematik und Informatik \\ Universität Greifswald}
+\date[Oktober 2026]{Das Buch der Beweise \\ 26. Oktober, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{Inhalt}
+  \vspace{0.8em}
+    \tableofcontents
+\end{frame}
+
+\section{Motivation: Zwei interessante Systeme und ein Zusammenhang}
+
+\begin{frame}[t]{Molekulare Motoren müssen energetische Barrieren überwinden}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \vspace*{0.2cm}
+      \begin{itemize}
+        \item Um einen mechanischen Schritt vorwärts zu machen, muss das Protein eine energetische Barriere überwinden. 
+        \item Die Veränderung der Konformation passiert durch thermische Fluktuationen und ATP-Hydrolyse.
+        \item Frage: \textit{Wie schnell bewegt sich ein molekularer Motor?}
+      \end{itemize}
+      
+      \vspace{0.1cm}
+      
+      Die Geschwindigkeit hängt von der mittleren Schrittzeit ab:
+      \[
+        v = \frac{L_{\text{Schritt}}}{E(T_{\text{Schritt}})}
+      \]
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.8\textheight,
+        keepaspectratio
+      ]{presentation-figures/Molekulare-Motoren.png}
+      \vspace{0.3cm}
+      {\scriptsize Kinesin auf einem Mikrotubulus \cite{Biochemie}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Barriere Optionen dienen der finanziellen Absicherung}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \vspace*{0.2cm}
+      \begin{itemize}
+        \item Viele Industrien sichern sich gegen Risiken mit finanziellen Optionen ab 
+        \item Die Derivate bewegen sich zufällig um einen gewissen Trend .
+        \item Frage: \textit{Wie wahrscheinlich ist es, dass ein Risiko eintritt?}
+      \end{itemize}
+      
+      \vspace{0.5cm}
+      
+      Sei $B_{\text{risk}}$ die Risikoschranke der Funktion $S(t)$:
+      \[
+      P(\text{Risiko}) := P(\max_{0 \le u \le t} S(u) \ge B_{\text{risk}})
+      \]
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.8\textheight,
+        keepaspectratio
+      ]{presentation-figures/Barrier-Option.png}
+      \vspace{0.3cm}
+      {\scriptsize Verlauf zweier Finanzderivate mit Barrieren \cite{MathematicalFinance}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Die Barriere-Überschreitung verbindet die Systeme}
+    \vspace*{0.4cm}
+    \begin{itemize}
+        \item Die beiden Systeme interessieren sich jeweils für die Wahrscheinlichkeit einer Barriere-Überschreitung:
+        \[
+        P(\max_{0 \le u \le t} S(u) \ge B)
+        \] 
+        \item Die beiden Systeme bewegen sich in ihren Zustandsräumen anscheinend zufällig um einen gewissen Trend
+    \end{itemize}
+    \vspace{0.7cm}
+    \textbf{Wie können wir ein solches Verhalten mathematisch modellieren?} \\
+    \vspace{0.5cm}
+    \textbf{Wie berechnet sich weiter die Wahrscheinlichkeit, die uns interessiert?}
+\end{frame}
+
+\section{Mathematische Einführung}
+
+\begin{frame}[t]{Mathematische Einführung: Übersicht}
+    \vspace*{0.2cm}
+    \begin{itemize}
+        \item $\sigma$-Algebren
+        \item Wahrscheinlichkeitsmaße
+        \item Zufallsvariablen und stochastische Prozesse
+        \item Filtrationen, Filtrierte Wahrscheinlichkeitsräume und Adaptiertheit
+        \item Stoppzeiten und Bedingte Erwartungswerte
+        \item Ausführliches Beispiel
+        \item Die Brownsche Bewegung
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{$\sigma$-Algebren: Mengensysteme mit Aussagenlogik}
+    \vspace*{0.2cm}
+    \begin{itemize}
+        \item Die Wahrscheinlichkeitstheorie ist eine Erweiterung der Logik auf unsichere Aussagen.
+        \item Statt \textit{Wahr} (1) oder \textit{Falsch} (0) nehmen die Aussagen einen Wert in $[0, 1]$ an. 
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Wir benötigen ein Mengensystem, das die Aussagenlogik erfüllt!}
+\end{frame}
+
+\begin{frame}[t]{$\sigma$-Algebren: Mengensysteme mit Aussagenlogik}
+    \vspace*{0.2cm}
+    \begin{itemize}
+        \item Die Wahrscheinlichkeitstheorie ist eine Erweiterung der Logik auf unsichere Aussagen.
+        \item Statt \textit{Wahr} (1) oder \textit{Falsch} (0) nehmen die Aussagen einen Wert in $[0, 1]$ an. 
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Wir benötigen ein Mengensystem, das die Aussagenlogik erfüllt!}
+    \vspace{0.2cm}
+    \begin{definition}[$\sigma$-Algebra]
+        Ein Mengensystem $\mathcal{F}$ heißt $\sigma$-Algebra auf einer Menge $\Omega$, falls:
+        \begin{enumerate}
+            \item[(i)] $\Omega \in \mathcal{F}$
+            \item[(ii)] $A \in \mathcal{F} \implies \bar{A} \in \mathcal{F}$
+            \item[(iii)] Für eine Folge $(A_n)_{n \in \mathbb{N}}$ mit $A_n \in \mathcal{F}$ für alle $n$ gilt $\bigcup_{n \in \mathbb{N}} A_n \in \mathcal{F}$
+        \end{enumerate}
+    \end{definition}
+\end{frame}
+
+\begin{frame}{Wahrscheinlichkeitsmaße: Die Sprache der Wahrscheinlichkeitstheorie}
+    \begin{definition}[Wahrscheinlichkeitsmaße]
+        Sei $\Omega$ eine Menge und $\mathcal{F}$ eine $\sigma$-Algebra auf $\Omega$. \newline
+        Eine Abbildung $P: \mathcal{F} \rightarrow [0, 1]$ heißt Wahrscheinlichkeitsmaß, falls:
+        \begin{enumerate}
+           \item[(i)] $P(\emptyset) = 0$
+           \item[(ii)] $P(\Omega) = 1$
+           \item[(iii)] Für jede disjunkte Folge $(A_k)_{k \in \mathbb{N}} \subseteq \mathcal{F}$ mit $\bigcup_{k = 1}^{\infty} A_k \in \mathcal{F}$ gilt:
+           \[
+               P\left( \bigcup_{k = 1}^{\infty} A_k \right) = \sum_{k=1}^\infty P(A_k)
+           \]
+        \end{enumerate}
+        Ein Tupel $(\Omega, \mathcal{F}, P)$ heißt dann Wahrscheinlichkeitsraum. \newline
+        Ohne $(ii)$ und mit dem Zielraum $[0, \infty]$ handelt es sich um ein Maß und einen Maßraum.
+    \end{definition}        
+\end{frame}
+
+\begin{frame}{Zufallsvariablen und stochastische Prozesse}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{definition}[Zufallsvariablen]
+        Seien $(\Omega, \mathcal{F})$ und $(A, \mathcal{A})$ messbare Räume. Eine Abbildung $X: \Omega \rightarrow A$ heißt dann Zufallsvariable, falls alle Urbilder von $a \in \mathcal{A}$ messbar in dem messbaren Raum sind.
+      \end{definition}
+      \vspace{0.5cm}
+      \begin{definition}[Stochastische Prozesse]
+        Eine Familie von Zufallsvariable $(X_t)_{t \in T}$ heißt stochastischer Prozess.
+      \end{definition}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.7\linewidth]{presentation-figures/Coin-Tosses.png}
+          \caption{Beispiel von Münzwürfen}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Filtrationen: Wie $\sigma$-Algebren Informationen enkodieren}
+    \vspace*{0.2cm}
+    \begin{definition}[Filtration]
+        Eine Filtration $(\mathcal{F}_n)_{n \in \mathbb{N}}$ ist eine monoton wachsende Folge von Unter-$\sigma$-Algebren.
+    \end{definition}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.6\linewidth]{presentation-figures/Filtration.png}
+        \caption{Visualisierung einer Filtration}
+    \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Filtrierte Wahrscheinlichkeitsräume und Adaptiertheit}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{definition}[Filtrierter Wkt.-Raum]
+          Ein filtrierter Wkt.-Raum ist ein Tupel $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, P)$, wobei $P$ ein Wahrscheinlichkeitsmaß ist und $\mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F}$
+      \end{definition}
+      \vspace{0.5cm}
+        \begin{definition}[Adaptierte Prozesse]
+            Eine Zufallsvariable $X_t$ in einem filtrierten Wahrscheinlichkeitsraum heißt adaptiert, falls $X_t$ $\mathcal{F}_t$-messbar ist.
+        \end{definition}         
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.7\linewidth]{presentation-figures/Coin-Tosses.png}
+          \caption{Beispiel von Münzwürfen}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}[t]{Stoppzeiten}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+        \begin{definition}[Stoppzeit]
+            Eine Zufallsvariable $\tau: \Omega \rightarrow [0, T]$ heißt Stoppzeit, wenn für alle $t \in [0, T]$ gilt $\{\tau \le t\} \in \mathcal{F}_t$
+        \end{definition}
+        \vspace{0.5cm} 
+        Stoppzeiten dienen also als Indikatoren dafür, ob ein gewisses Ereignis bereits eingetreten ist! 
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.7\linewidth]{presentation-figures/Coin-Tosses.png}
+          \caption{Beispiel von Münzwürfen}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Der bedingte Erwartungswert und ein Beispiel}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{definition}[Bedingter Erwartungswert]
+          Der bedingte Erwartungswert $E(X \ | \ \mathcal{F})$ auf eine $\sigma$-Algebra $\mathcal{F}$ ist die Zufallsvariable $Y$, s.d. $E(1_A Y) = E(1_A X), \ \forall A \in \mathcal{F}$
+      \end{definition}         
+      \vspace{0.5cm}
+      Wir wollen uns jetzt an der Tafel diese Begriffe am Beispiel von Münzwürfen praktisch anschauen.
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \vspace*{0.7cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.7\linewidth]{presentation-figures/Coin-Tosses.png}
+          \caption{Beispiel von Münzwürfen}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Die Brownsche Bewegung: Zufällige stetige Pfade}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+        \begin{definition}[Brownsche Bewegung]
+            Ein Zufallsvariable $B_t(\omega)$ mit $B_0(\omega) = 0$ heißt Brownsche Bewegung falls:
+            \begin{enumerate}
+                \item[(i)] $B_t - B_s$ für $0 \le s \le t < \infty$ unabhängig von $\mathcal{F}_s$ ist.
+                \item[(ii)] $B_t - B_s$ für $0 \le s \le t < \infty$ Normalverteilt mit Erwartungswert $0$ und Varianz $t - s$ ist.
+                \item[(iii)] alle Pfade $\omega \mapsto B_t(\omega)$ stetig sind.
+            \end{enumerate}
+        \end{definition}
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+      \vspace*{0.4cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.9\linewidth]{presentation-figures/Brownian Motion.png}
+          \caption{Beispiel einer Brownschen Bewegung \cite{MathematicalFinance2}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Eigenschaften der Brownschen Bewegung}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+        \begin{itemize}
+            \item Es gilt $E(B_t \ | \ \mathcal{F}_s) = B_s$, da $B_t$ unabhängige Zuwächse hat. 
+            \item Es gilt $B_t$ ist normalverteilt mit Erwartungswert $0$ und Varianz $t$.
+            \vspace{0.5cm}
+            \item Der Prozess $B_t + at$ heißt Brownsche Bewegung mit Drift $at$ und ist normalverteilt mit Erwartungswert $at$ und Varianz $t$
+        \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+      \vspace*{0.4cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.9\linewidth]{presentation-figures/Brownian Motion.png}
+          \caption{Beispiel einer Brownschen Bewegung \cite{MathematicalFinance2}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Das Spiegelungsprinzip}
+
+\begin{frame}[t]{Das Spiegelungsprinzip: Übersicht}
+    \vspace*{0.2cm}
+    \begin{itemize}
+        \item Formulierung der Aussage
+        \item Beweis des einfachen Spiegelungsprinzips
+        \item Erweiterung der Aussage auf mehrere Barrieren
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Formlierung des Spiegelungsprinzips}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+        \begin{itemize}
+            \item Wir interessieren uns für den maximalen Wert den $B_t$ in einem Zeitintervall $[0, T]$ erreicht:
+            \[
+                M_t := \max_{0 \le s \le t} B_s
+            \]
+        \end{itemize}
+        \begin{theorem}[Das Spiegelungsprinzip]
+            Sei $B_t$ eine Brownsche Bewegung und $M_t := \max_{0 \le s \le t} B_s$. Es gilt dann:
+            \[
+            P(M_T \ge m) = 2 P(B_T \ge m)
+            \]
+        \end{theorem}
+    \end{column}
+    
+    \begin{column}{0.46\textwidth}
+      \vspace*{0.4cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=1.0\linewidth]{presentation-figures/Barrier-Option.png}
+          \caption{Beispiel von Brownschen Bewegungen mit Barriere \cite{MathematicalFinance}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Stoppzeiten als Hilfestellung}
+    Wir betrachten die Stoppzeit $\tau_m := \inf \{ t \ge 0 : B_t = m\}$. \\
+    \vspace{0.2cm}
+    Wieso ist dies eine Stoppzeit? -- Da $B_t$ adaptiert ist und stetige Pfade hat! \\
+    \vspace{0.5cm}
+    Wir können dann das Ereignis $\{ M_T \ge m\}$ als $\{\tau_m \le T\}$ umschreiben, d.h. $P(M_T \ge m) = P(\tau_m \le T)$. \\
+    \vspace{0.5cm}
+    Wir betrachten weiter das Ereignis $\{B_T \ge m\}$. Wir wissen dass $\{B_T \ge m\} \subset \{\tau_m \le T\}$. Es folgt:
+    \begin{align*}
+        P(B_T \ge m) &= P(\{B_T \ge m\} \cap \{\tau_m \le T\}) + P(\{B_T \ge m\} \cap \{\tau_m > T\}) \\
+        &= P(\{B_T \ge m\} \cap \{\tau_m \le T\}) \\
+        &= P(B_T \ge m \ | \ \tau_m \le T) P(\tau_m \le T)
+    \end{align*}
+\end{frame}
+
+\begin{frame}[t]{Verwendung der Symmetrie der Brownschen Bewegung}
+
+Wir wissen, dass $P(\tau_m \le T) = P(M_T \ge m)$, aber wie sieht es mit $P(B_T \ge m \ | \ \tau_m \le T)$ aus? \\
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+        \vspace{0.5cm}
+        Wir wissen, dass $B_t - B_s$ unabhängig von $\mathcal{F}_s$ ist. Die Brownsche Bewegung startet an jedem Punk neu! \\
+        \vspace{0.3cm}
+        \begin{align*}
+        &P(B_T \ge m \mid \tau_m \le T) \\
+        = \ & P(B_T - B_{\tau_m} \ge 0 \mid \tau_m \le T) = \frac{1}{2}
+        \end{align*}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.7\linewidth]{presentation-figures/several-paths.png}
+          \caption{Symmetrie der Brownschen Bewegung}
+      \end{figure}
+    \end{column}
+  \end{columns}
+    
+\end{frame}
+
+\begin{frame}[t]{Der letzte Schritt}
+    Wir haben: 
+    \[
+        P(B_T \ge m) = P(B_T \ge m \ | \ \tau_m \le T) P(\tau_m \le T)
+    \]
+    Wir können dies nun umschreiben und erhalten:
+    \begin{align*}
+        &P(B_T \ge m) = \frac{1}{2} P(M_T \ge m) \\
+        \iff \ &P(M_T \ge m) = 2 P(B_T \ge m) 
+    \end{align*}
+    \vspace{0.2cm}
+    Es folgt somit direkt: 
+    \begin{align*}
+        P(M_T \ge m) &= 2(1  - P(B_T < m)) \\
+        &= 2 (1 - \Phi\left( \frac{m}{\sqrt{T}} \right) )
+    \end{align*}
+\end{frame}
+
+\begin{frame}[t]{Erweiterung auf beliebig viele Barrieren}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+        \begin{proposition}[Das Multi-Barrier Spiegelungsprinzip]
+            Für eine endliche Anzahl von Barrieren $m_i, \ i \in \{1, 2,..., N\}$ gilt:
+            \begin{align*}
+                P(B_t \text{ trifft die Barrieren } m_i \text{ konsekutiv}) \\
+                = 2 P(B_T \ge m_1 + \sum_{i=2}^N |m_i - m_{i-1}|)
+            \end{align*}
+        \end{proposition}
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+        \vspace{0.2cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.9\linewidth]{presentation-figures/multiple-barriers.png}
+          \caption{Brownsche Bewegung mit mehreren Barrieren}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Anwendungen des Spiegelungsprinzips}
+
+\begin{frame}[t]{Anwendungen des Spiegelungsprinzips: Übersicht}
+    \vspace*{0.2cm}
+    \begin{itemize}
+        \item Molekulare Motoren - Vereinfachte Modelle
+        \item Molekulare Motoren - Das Kramersche Problem
+        \item Barriere-Optionen in der Preistheorie
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Die Energetik eines molekularen Motors}
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{presentation-figures/molecular-motor-conformation.png}
+    \caption{Konformationsenergie eines molekularen Motors}
+  \end{minipage}
+  \hfill 
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{presentation-figures/Motility_of_kinesin_en.png}
+    \vspace{0.2cm}
+    \caption{Idee einer Konformationsänderung}
+  \end{minipage}
+\end{figure}
+\end{frame}
+
+\begin{frame}[t]{Unphysikalische Molekulare Motoren}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+        \begin{itemize}
+            \item Die Konformationsänderung muss durch pure thermodynamische Interaktionen passieren
+            \item Reine Brownsche Bewegung:
+        \end{itemize}
+        \begin{align*}
+            E(T_{\text{step}}) &= \int_0^{\infty}  t\cdot \frac{P(T_{\text{step}} \le t)}{dt} dt \\
+            &= 2 \int_0^\infty t \cdot \frac{P(B_t \ge E_0)}{dt} dt \\
+            &= \frac{2}{\sqrt{2 \pi}} \int_0^\infty t \cdot \frac{E_0}{2t^{\frac{3}{2}}} \exp \left( - \frac{E_0^2}{2t} \right) dt \\
+            &... \\
+            &= \infty \ !!!
+        \end{align*}
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+        \vspace{0.2cm}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.9\linewidth]{presentation-figures/molecular-motor-step-time.png}
+          \caption{Schrittzeit eines unphysikalischen molekularen Motors}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Physikalische Molekulare Motoren: lineare Approximation}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+        \begin{itemize}
+            \item In einem physikalischem System wirken zwei Kräfte: \textbf{hydrolytische Energiezufuhr} und \textbf{Potential Barriere}
+            \item Es handelt sich also um eine Brownsche Bewegung mit Drift!
+        \end{itemize} 
+        \vspace{0.1cm}
+        \begin{align*}
+            X_t = \int_0^tF_{hyd}(x, s) - F_{pot}(x, s) ds + \sigma B_t 
+        \end{align*}
+        \begin{align*}
+            F_{hyd}(x, t) &:= a \\
+            F_{pot}(x, t) &:= b
+        \end{align*}
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.8\linewidth]{presentation-figures/lineare-approximation.png}
+          \caption{Lineare Approximation der Konformationsenergieänderung}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Physikalische Molekulare Motoren: Die Cameron-Martin Formel}
+    \begin{itemize}
+        \item Dies bricht jedoch die Symmetrie des stochastischen Prozesses $X_t$!
+        \item Das Spiegelungsprinzip funktioniert also in $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, P)$ nicht
+        \item Es gibt jedoch einen Wkt-Raum $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, Q)$ auf dem $X_t$ eine Brownsche Bewegung ist!
+    \end{itemize}
+    \vspace{0.2cm}
+    \begin{theorem}[Cameron-Martin Formel (Spezialfall)]
+        Sei $X_t = B_t + ct$. Dann ist $X_t$ unter dem Wkt.-maß $Q$ eine Brownsche Bewegung, wobei $Q$ durch folgende Umparametrisierung (Maßwechsel) definiert ist:
+        \begin{equation*}
+            \frac{d Q}{d P} = \exp(- cB_t - \frac{c^2}{2} t)
+        \end{equation*}
+    \end{theorem}
+\end{frame}
+
+\begin{frame}[t]{Physikalische Molekulare Motoren: Mittlere Schrittzeit}
+    Wir können mit diesem Resultat nun das Spiegelungsprinzip verwenden:
+    \vspace{0.2cm}
+    \begin{equation*}
+        Q(M_T \ge E_0) = 2 Q(X_T \ge E_0)
+    \end{equation*}
+    \begin{align*}
+        \mathbb{E}_{P}(T_{\text{step}}) &= \int_0^\infty t \cdot \frac{dP(T_{\text{step}} \le t)}{dt} dt \\
+        &= 2 \int_0^\infty t \cdot  \frac{dQ(X_t \ge E_0)}{dt} \frac{d P}{dQ}dt \\
+        &= \frac{2}{\sqrt{2 \pi}} \int_0^\infty t \cdot \frac{E_0}{2t^{\frac{3}{2}}} \exp \left( - \frac{E_0^2}{2t} \right) \exp\left((a-b)E_0 - \frac{(a-b)^2}{2} t\right) dt \\
+        &= \dots \\
+        &= \begin{cases}
+            \infty, & a \ge b \\
+            < \infty, & b > a
+        \end{cases}
+    \end{align*}
+\end{frame}
+
+\begin{frame}[t]{Physikalische Molekulare Motoren: Das Kramersche Problem}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+        \begin{itemize}
+            \item Generell $F_{pot} = - U'(x)$ nicht linear!
+            \item Die Cameron-Martin Formel greift nicht immer
+            \item Es handelt sich hierbei um eine Variation des \textbf{Kramerschen Problems}
+            \item Das Problem ist in bestimmten Fällen analytisch lösbar!
+            \item Das Problem hat in vielen Teilen der Physik, Biophysik und Chemie Anwendung: Proteinentfaltung, Reaktionsdynamiken, atomare Zerfälle
+        \end{itemize} 
+        \vspace{0.1cm}  
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.8\linewidth]{presentation-figures/kramer's problem.png}
+          \caption{Das Kramersche Problem}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Exotische Optionen: Barriere Optionen}
+      \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+        \begin{itemize}
+            \item Es gibt eine große Anzahl an "exotischen Optionen": die Barriere Optionen
+            \item Down-and-in Puts: Absicherung gegen Ruin -- günstiger als ein regulärer Put
+            \item Down-and-in Call: sehr komplexe Finanzprodukte oder "Glücksspiel"
+            \item Die Bewertung dieser Optionen ist für Finanzinstitutionen sehr wichtig und wird in verschiedensten Modellen immer noch weiter untersucht
+        \end{itemize} 
+        \vspace{0.1cm}  
+    \end{column}
+    
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+          \centering
+          \includegraphics[width=0.8\linewidth]{presentation-figures/Barrier-Option.png}
+          \caption{Visuelle Darstellung eines Up-and-in Puts}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{References}
+  \tiny
+  \begin{thebibliography}{9}
+    \bibitem{Probability} Schmidt, Klaus D. Maß und Wahrscheinlichkeit. 2. Aufl. 2011. Springer-Lehrbuch. Springer Berlin Heidelberg, 2011. \href{https://doi.org/10.1007/978-3-642-21026-6}{https://doi.org/10.1007/978-3-642-21026-6}.
+    \bibitem{Stochastic} Brémaud, Pierre. Probability Theory and Stochastic Processes. Universitext. Springer, 2020.
+    \bibitem{MathematicalFinance} Föllmer, Hans, and Alexander Schied. Stochastic Finance: An Introduction in Discrete Time By. Fourth revised and Extended edition. De Gruyter Textbook. De Gruyter, 2016.
+    \bibitem{MathematicalFinance2} Eberlein, Ernst, and Jan Kallsen. Mathematical Finance. Springer Finance. Springer International Publishing, 2019. \href{https://doi.org/10.1007/978-3-030-26106-1}{https://doi.org/10.1007/978-3-030-26106-1}.
+    \bibitem{Frankfurt1} Kühn, Christoph. "Finanzmathematik in stetiger Zeit" Lecture notes, Goethe-Universität Frankfurt/Institut für Mathematik, WiSe25/26.
+    \bibitem{Frankfurt2} Kühn, Christoph. "Stochastische Analysis mit Finanzmathematik" Lecture notes, Goethe-Universität Frankfurt/Institut für Mathematik, WiSe25/26.
+    \bibitem{Biophysics} Sŏng, U. -gyŏng. Statistical Physics for Biological Matter. Graduate Texts in Physics. Springer, 2018.
+    \bibitem{MolecBiophys} Hinterdorfer, Peter, and Antoine Van Oijen, eds. Handbook of Single-Molecule Biophysics. Springer, 2009.
+    \bibitem{Biochemie} Berg, Jeremy M., John L. Tymoczko, Gregory J. Gatto, and Lubert Stryer. Stryer Biochemie. Springer Berlin Heidelberg, 2018. \href{https://doi.org/10.1007/978-3-662-54620-8}{https://doi.org/10.1007/978-3-662-54620-8}.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
